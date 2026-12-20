@@ -2,11 +2,11 @@
 #include "mode0.h"
 #include "print.h"
 #include "sprites.h"
-#include "blueMorpho.h"
+#include "bugs/blueMorpho.h"
 #include "spritesheet.h"
 #include "bugs.h"
-#include "table.h"
-#include "bugBible.h"
+#include "bg/table.h"
+#include "bg/bugBible.h"
 
 OBJ_ATTR shadowOAM[128];
 

@@ -33,7 +33,7 @@ Final project for Georgia Tech's *CS 2261: Media Device Architecture*. Note that
 
 Everything runs directly on the GBA hardware with no game engine. The program relies on C, memory-mapped registers, and DMA.
 
-- **Tile-based graphics (Mode 0) with three background layers.** One layer holds the menus, puzzles, and other UI; one is the scrolling room; and one is the city outside, which scrolls at ⅓ speed for parallax. Every screen was drawn in [Tiled](https://www.mapeditor.org/) (the `.tmx` files in [`visuals/`](visuals)) and exported to C arrays.
+- **Tile-based graphics (Mode 0) with three background layers.** One layer holds the menus, puzzles, and other UI; one is the scrolling room; and one is the city outside, which scrolls at ⅓ speed for parallax. Every screen was drawn in [Tiled](https://www.mapeditor.org/) (the `.tmx` files in [`visuals/`](visuals)) and exported to C arrays in [`bg/`](bg) and [`bugs/`](bugs).
 - **Sprites through a shadow OAM.** Sprite attributes are updated in a RAM copy, then copied to the hardware with DMA during VBlank to avoid tearing. The selection arrow and spray bottle are frame-animated.
 - **Interrupt-driven timing.** A hardware timer fires once per second; it's set to 16,384 ticks at the 1024-cycle prescaler, which is exactly one second at 16.78 MHz. It schedules when a bug appears and how long you have to catch it.
 - **Direct Sound audio.** Background music and the "puzzle solved" sound play on the GBA's two digital sound channels at the same time. DMA streams the samples into each channel's FIFO, paced by its own timer. A VBlank interrupt counts frames to loop the music and stop the sound effect.
@@ -50,6 +50,8 @@ Everything runs directly on the GBA hardware with no game engine. The program re
 | [`spray.c`](spray.c) | Spray screen, random bug selection, the catch window |
 | [`puzzle.c`](puzzle.c) | Nonogram cursor, tools, drawing and solution checking |
 | [`bugs.c`](bugs.c) | The 12 bugs: rarity, grid size and solution |
+| [`bugs/`](bugs) | Each bug's puzzle screen (tile map exported from Tiled), one `.c`/`.h` pair per bug |
+| [`bg/`](bg) | Every other background, exported from Tiled: menus, instructions, pause and win screens, the room, the city and the Bug Bible, plus the two background tilesets |
 | [`interrupts.c`](interrupts.c) | Timer and VBlank interrupt handler, Direct Sound music and effects |
 | [`visuals/`](visuals) | Tiled maps, tilesets, sprite sheet and palettes |
 | `*.wav` | Music (`looping.wav`) and solve sound effect (`solve.wav`) |

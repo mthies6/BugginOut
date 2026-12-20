@@ -1,9 +1,9 @@
-PRODUCT_NAME       = Project
+PRODUCT_NAME       = BugginOut
 
 # You probably won't need to touch anything below here!!!
 # The one exception is the cleanup stuff.
 
-SOURCES            = $(wildcard *.c)
+SOURCES            = $(wildcard *.c) $(wildcard bugs/*.c) $(wildcard bg/*.c)
 ASMSOURCES         = $(wildcard *.asm)
 AUDIOSOURCES       = $(wildcard *.wav)
 DKPATH             = /opt/devkitpro
@@ -78,9 +78,12 @@ $(AUDIOOBJECTS) : %.c : %.wav
 $(AUDIOHEADERS) : %.h : %.c
 
 
-clean:
+fullclean:
 	$(RM) $(ROM_NAME) $(ELF_NAME) $(BIN_NAME)
 	$(RM) $(AUDIOOBJECTS) $(AUDIOHEADERS)
-	$(RM) *.o *.i *.s *.sav
+	$(RM) *.o *.i *.s *.sav bugs/*.o bg/*.o
 
+clean: 
+	$(RM) $(AUDIOOBJECTS) $(AUDIOHEADERS)
+	$(RM) *.o *.i *.s *.sav bugs/*.o bg/*.o
 audio: $(AUDIOOBJECTS)
