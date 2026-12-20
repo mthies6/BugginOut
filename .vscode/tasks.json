@@ -6,9 +6,9 @@
         {
             "label": "build run",
             "type": "shell",
-            "command": "open /Users/dncrg/Desktop/files/school/undergrad/TA/mGBA.app ./Project.gba",
+            "command": "open /Users/dncrg/Desktop/files/school/undergrad/TA/mGBA.app ./BugginOut.gba",
             // add the mGBA.app exact path to the above line,
-            // in between "open" and "./Project.gba"!
+            // in between "open" and "./BugginOut.gba"!
             "problemMatcher": [],
             "dependsOn": ["build"],
             "group": {

@@ -4,7 +4,7 @@ A bug-collecting puzzle game for the **Game Boy Advance**, written from scratch 
 
 ![Buggin' Out! title screen](images/title.png)
 
-▶ **[Watch the demo video](https://youtu.be/8yu4KbJaNU0)** · 🎮 **[Download the ROM](Project.gba)** and play it in any GBA emulator, such as [mGBA](https://mgba.io/)
+▶ **[Watch the demo video](https://youtu.be/8yu4KbJaNU0)** · 🎮 **[Download the ROM](BugginOut.gba)** and play it in any GBA emulator, such as [mGBA](https://mgba.io/)
 
 Final project for Georgia Tech's *CS 2261: Media Device Architecture*. Note that the low-level helpers (`gba.c`/`gba.h`, `mode0.h`, `print.c`/`print.h`) are the course's starter library; the game itself and all associated assets are mine. 
 
@@ -64,4 +64,4 @@ The project builds with the course's Docker image, which includes devkitARM and 
 docker run --rm -it -v "$PWD:/gba" aaaronic/gba-compiler:1.2
 ```
 
-This converts the `.wav` files to C, compiles everything, and produces `Project.gba`. Open it in mGBA or any other GBA emulator. In VS Code, the tasks in [`.vscode/tasks.json`](.vscode/tasks.json) run the same commands; set your own mGBA path in the "build run" task.
+This converts the `.wav` files to C, compiles everything, and produces `BugginOut.gba`. Open it in mGBA or any other GBA emulator. In VS Code, the tasks in [`.vscode/tasks.json`](.vscode/tasks.json) run the same commands; set your own mGBA path in the "build run" task.
